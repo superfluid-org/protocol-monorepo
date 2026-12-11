@@ -88,8 +88,10 @@ jobs:
           yarn lint
           yarn build
 
-      # Coverage runs the Node-independent fork tests once, including their coverage.
-      # Nix supplies forge but leaves HOME unchanged, so its RPC cache lives here.
+      # Node-independent yield-backend fork tests run once in coverage, outside the Node 22/24/26 matrix.
+      # Cache ~/.foundry/cache/rpc on flake.lock + yieldbackend/**; pinned-block state is immutable across contract edits.
+      # Warm runs still fetch chain ID/block header; cold runs are throttled by --compute-units-per-second
+      # (default 100 in packages/ethereum-contracts/package.json).
       - name: Cache Foundry fork state
         if: steps.base.outputs.cache-hit != 'true' && inputs.run-coverage-tests == true
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -127,7 +129,6 @@ jobs:
           IS_COVERAGE_TEST: true
           HARDHAT_TEST_JOBS: 2
           HARDHAT_RUN_PARALLEL: 0
-          FOUNDRY_COMPUTE_UNITS_PER_SECOND: 150
           ETH_MAINNET_ARCHIVE_RPC_URL: ${{ vars.ETH_MAINNET_ARCHIVE_RPC_URL }}
           BASE_MAINNET_ARCHIVE_RPC_URL: ${{ vars.BASE_MAINNET_ARCHIVE_RPC_URL }}
 
