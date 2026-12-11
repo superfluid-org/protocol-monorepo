@@ -95,7 +95,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.foundry/cache/rpc
-          key: ${{ runner.os }}-foundry-rpc-v1-${{ hashFiles('flake.lock', 'packages/ethereum-contracts/test/foundry/superfluid/yieldbackend/YieldBackendForkConstants.sol') }}-${{ hashFiles('packages/ethereum-contracts/test/foundry/superfluid/yieldbackend/**/*.sol', 'packages/ethereum-contracts/contracts/interfaces/superfluid/IYieldBackend.sol', 'packages/ethereum-contracts/contracts/superfluid/*YieldBackend*.sol', 'packages/ethereum-contracts/contracts/superfluid/SuperToken.sol') }}
+          key: ${{ runner.os }}-foundry-rpc-v1-${{ hashFiles('flake.lock', 'packages/ethereum-contracts/test/foundry/superfluid/yieldbackend/YieldBackendForkConstants.sol') }}-${{ hashFiles('packages/ethereum-contracts/test/foundry/superfluid/yieldbackend/**/*.sol') }}
           restore-keys: |
             ${{ runner.os }}-foundry-rpc-v1-${{ hashFiles('flake.lock', 'packages/ethereum-contracts/test/foundry/superfluid/yieldbackend/YieldBackendForkConstants.sol') }}-
 
@@ -127,6 +127,7 @@ jobs:
           IS_COVERAGE_TEST: true
           HARDHAT_TEST_JOBS: 2
           HARDHAT_RUN_PARALLEL: 0
+          FOUNDRY_COMPUTE_UNITS_PER_SECOND: 150
           ETH_MAINNET_ARCHIVE_RPC_URL: ${{ vars.ETH_MAINNET_ARCHIVE_RPC_URL }}
           BASE_MAINNET_ARCHIVE_RPC_URL: ${{ vars.BASE_MAINNET_ARCHIVE_RPC_URL }}
 

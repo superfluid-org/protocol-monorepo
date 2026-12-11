@@ -127,8 +127,11 @@ CI runs the pinned yield-backend fork tests once, in the Foundry coverage job,
 rather than repeating them for every Node version. It persists Foundry's native
 `~/.foundry/cache/rpc` cache with `actions/cache`; Nix supplies the Foundry binary
 without changing this home-directory path. The cache key includes the toolchain
-lock, fork block constants, fork tests, and yield-backend/`SuperToken` sources,
-with a restore key for the same toolchain and pinned blocks.
+lock, fork block constants, and yield-backend fork tests. It does not include
+contract source globs because state at the pinned blocks is immutable. The
+coverage job also passes `--compute-units-per-second` through
+`FOUNDRY_COMPUTE_UNITS_PER_SECOND` to throttle archive RPC traffic when the
+cache is cold, with a default of 330.
 
 This reduces archive RPC traffic, but does not make fork tests offline: Foundry
 still contacts the endpoint to initialize a fork (including retrieving its chain
