@@ -218,10 +218,6 @@ module.exports = eval(`(${S.toString()})({skipArgv: true})`)(async function (
 
     if (config.isTestnet) {
         output += "IS_TESTNET=1\n";
-    } else {
-        warnProductionUUPSProxyInitRisk(
-            "deploy-framework.js started on a production network (config.isTestnet=false)"
-        );
     }
     output += `NETWORK_ID=${networkId}\n`;
 
