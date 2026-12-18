@@ -26,11 +26,6 @@ module.exports = function getConfig(chainId) {
 
         // persistent chains
 
-        // optimism-mainnet — IDA remains enabled; cap approved slots at 32
-        10: {
-            idaNewActivityFrozen: false,
-            idaMaxNumSubscriptions: 32,
-        },
         // optimism-sepolia
         11155420: {
             idaNewActivityFrozen: false,
@@ -107,7 +102,7 @@ module.exports = function getConfig(chainId) {
         trustedForwarders: sfNw?.trustedForwarders,
         // 12M (was 15M) so terminate+jail fits under EIP-7825's 2^24 (~16.78M) tx gas cap
         appCallbackGasLimit: 12000000,
-        // Freeze IDA new activity by default. Optimism (+ op sepolia) override in EXTRA_CONFIG.
+        // Freeze IDA new activity by default. optimism-sepolia overrides in EXTRA_CONFIG.
         // Frozen networks cannot allocate approved slots; preserve the historical cap.
         idaNewActivityFrozen: true,
         idaMaxNumSubscriptions: 256,

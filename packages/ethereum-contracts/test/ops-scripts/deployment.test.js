@@ -263,11 +263,11 @@ contract("Embedded deployment scripts", (accounts) => {
 
     it("IDA freeze config is chain-dependent without env vars", () => {
         const optimism = getConfig(10);
-        assert.isFalse(
+        assert.isTrue(
             optimism.idaNewActivityFrozen,
-            "optimism-mainnet should keep IDA enabled"
+            "optimism-mainnet should freeze IDA new activity"
         );
-        assert.equal(optimism.idaMaxNumSubscriptions, 32);
+        assert.equal(optimism.idaMaxNumSubscriptions, 256);
 
         const opSepolia = getConfig(11155420);
         assert.isFalse(
@@ -701,7 +701,7 @@ contract("Embedded deployment scripts", (accounts) => {
             process.env.RESOLVER_ADDRESS = resolver.address;
             await deployFramework(errorHandler, deploymentOptions);
             const initial = await getSuperfluidAddresses();
-            await withChainId(10, async () => {
+            await withChainId(11155420, async () => {
                 await deployFramework(errorHandler, deploymentOptions);
                 const first = await getSuperfluidAddresses();
                 const firstIDA = await InstantDistributionAgreementV1.at(
@@ -779,7 +779,7 @@ contract("Embedded deployment scripts", (accounts) => {
                     {protocolReleaseVersion: "another-release"},
                 ]) {
                     let error;
-                    await withChainId(10, async () => {
+                    await withChainId(11155420, async () => {
                         try {
                             await deployFramework(errorHandler, {
                                 ...deploymentOptions,
