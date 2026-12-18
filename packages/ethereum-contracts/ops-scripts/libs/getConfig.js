@@ -66,6 +66,11 @@ module.exports = function getConfig(chainId) {
             //gov_enableAppWhiteListing: false,
         },
 
+        // arc-mainnet rejects the canonical ERC-1820 transaction without replay protection.
+        5042: {
+            withoutERC1820: true,
+        },
+
         // scroll-mainnet
         534352: {
             // we keep it low in order to minimize the chance of "proof overflows"

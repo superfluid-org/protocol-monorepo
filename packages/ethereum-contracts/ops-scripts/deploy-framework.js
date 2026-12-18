@@ -366,12 +366,12 @@ module.exports = eval(`(${S.toString()})({skipArgv: true})`)(async function (
         }
     }
 
-    if (!process.env.WITHOUT_ERC1820) {
+    if (!config.withoutERC1820 && !process.env.WITHOUT_ERC1820) {
         await deployERC1820((err) => {
             if (err) throw err;
         }, options);
     } else {
-        console.log("Skipping ERC-1820 deployment (WITHOUT_ERC1820 set)");
+        console.log("Skipping ERC-1820 deployment");
     }
 
     if (!newTestResolver && config.resolverAddress) {
