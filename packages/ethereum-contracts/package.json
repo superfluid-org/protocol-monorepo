@@ -1,11 +1,11 @@
 {
     "name": "@superfluid-finance/ethereum-contracts",
     "description": " Ethereum contracts implementation for the Superfluid Protocol",
-    "version": "1.15.3",
+    "version": "1.15.4",
     "dependencies": {
         "@decentral.ee/web3-helpers": "0.5.3",
         "@nomiclabs/hardhat-ethers": "2.2.3",
-        "@safe-global/api-kit": "4.0.1",
+        "@safe-global/api-kit": "5.0.4",
         "@safe-global/protocol-kit": "6.1.2",
         "@truffle/contract": "4.6.31",
         "ethereumjs-tx": "2.1.2",

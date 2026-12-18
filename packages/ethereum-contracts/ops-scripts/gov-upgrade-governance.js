@@ -70,8 +70,6 @@ module.exports = eval(`(${S.toString()})()`)(async function (
     );
     const govLogic = await sf.contracts.SuperfluidGovernanceII.new();
     console.log("Deployed to", govLogic.address);
-    await govLogic.castrate();
-    console.log("Marked gov logic as initialized (castrate)");
 
     await sendGovernanceAction(sf, (govMethods) =>
         govMethods.updateCode(govLogic.address)

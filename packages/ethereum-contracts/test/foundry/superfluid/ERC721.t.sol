@@ -41,8 +41,6 @@ contract ERC721IntegrationTest is FoundrySuperfluidTester {
         // we deploy mock NFT contracts for the tests to access internal functions
         poolAdminNFTLogic = new PoolAdminNFTMock(sf.host, sf.gda);
 
-        poolAdminNFTLogic.castrate();
-
         // initialize proxy to point at logic
         poolAdminProxy.initializeProxy(address(poolAdminNFTLogic));
 

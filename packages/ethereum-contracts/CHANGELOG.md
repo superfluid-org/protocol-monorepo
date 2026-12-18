@@ -3,6 +3,14 @@ All notable changes to the ethereum-contracts will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.15.4]
+
+### Fixed
+
+- `ConstantFlowAgreementV1`: enforce available-balance checks during SuperApp callbacks when no app credit is granted or when the flow sender is not the SuperApp.
+- `ConstantFlowAgreementV1`: revert on flow deposit / owed-deposit encoding overflow instead of wrapping.
+- Upgradability: lock initializers in constructors of all proxied logic contracts (`UUPSProxiable.castrate()` kept as a deprecated no-op).
+
 ## [v1.15.3]
 
 ### Fixed

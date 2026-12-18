@@ -68,15 +68,11 @@ abstract contract SuperTokenFactoryBase is
         // and passed in as a parameter to SuperTokenFactory constructor
         _SUPER_TOKEN_LOGIC = superTokenLogic;
 
-        // this is optional - allow to fail in order to not force re-deployment
-        // solhint-disable-next-line no-empty-blocks
-        try UUPSProxiable(address(_SUPER_TOKEN_LOGIC)).castrate() {}
-        // solhint-disable-next-line no-empty-blocks
-        catch {}
-
         POOL_ADMIN_NFT_LOGIC = poolAdminNFTLogic;
 
         POOL_MEMBER_NFT_LOGIC = poolMemberNFTLogic;
+
+        _disableInitializers();
 
         // emit SuperTokenLogicCreated event
         // note that creation here means the setting of the super token logic contract

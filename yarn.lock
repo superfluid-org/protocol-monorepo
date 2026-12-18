@@ -3867,6 +3867,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@noble/post-quantum@npm:0.4.1":
+  version: 0.4.1
+  resolution: "@noble/post-quantum@npm:0.4.1"
+  dependencies:
+    "@noble/hashes": "npm:1.8.0"
+  checksum: 10c0/1034ed389f60c890b0de3e47844db1eb6906ae59bb22d3617b110cdaa95c28c6799ea244bf140537e7c98f1bff4ee248efaa68e0ebbe491819d82e748ed51bf8
+  languageName: node
+  linkType: hard
+
 "@noble/secp256k1@npm:1.6.3, @noble/secp256k1@npm:~1.6.0":
   version: 1.6.3
   resolution: "@noble/secp256k1@npm:1.6.3"
@@ -4988,19 +4997,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@safe-global/api-kit@npm:4.0.1":
-  version: 4.0.1
-  resolution: "@safe-global/api-kit@npm:4.0.1"
+"@safe-global/api-kit@npm:5.0.4":
+  version: 5.0.4
+  resolution: "@safe-global/api-kit@npm:5.0.4"
   dependencies:
-    "@safe-global/protocol-kit": "npm:^6.1.2"
-    "@safe-global/types-kit": "npm:^3.0.0"
+    "@safe-global/protocol-kit": "npm:^8.0.8"
+    "@safe-global/types-kit": "npm:^4.0.1"
     node-fetch: "npm:^2.7.0"
-    viem: "npm:^2.21.8"
-  checksum: 10c0/7523e5eee3ab8e34ded16aacba8431c26692cd307fd24f1302a26bbdbf19021c4d2be4f86e9f6f1c5740707aed9ff35f77c9b447801b150af6ca24afb77bb16b
+    viem: "npm:^2.52.2"
+  checksum: 10c0/19bec1efd57d8629f4cf368413f7ccace0d7bc099f0e76bb31f09476d523d8df82d0b267b6598965d56917ea9aa6b1649adc75f020188720482bc707ed4f36f9
   languageName: node
   linkType: hard
 
-"@safe-global/protocol-kit@npm:6.1.2, @safe-global/protocol-kit@npm:^6.1.2":
+"@safe-global/protocol-kit@npm:6.1.2":
   version: 6.1.2
   resolution: "@safe-global/protocol-kit@npm:6.1.2"
   dependencies:
@@ -5018,6 +5027,27 @@ __metadata:
     "@peculiar/asn1-schema":
       optional: true
   checksum: 10c0/0d775878c4f19be7c3cec5c112630209a455488a300de067b97b07ca7f25633b946bb25078e48b92ce9307b31a4e487f0be53a49d3e3dd154fb30feda760435b
+  languageName: node
+  linkType: hard
+
+"@safe-global/protocol-kit@npm:^8.0.8":
+  version: 8.0.13
+  resolution: "@safe-global/protocol-kit@npm:8.0.13"
+  dependencies:
+    "@noble/curves": "npm:^1.6.0"
+    "@peculiar/asn1-schema": "npm:^2.3.13"
+    "@safe-global/safe-deployments": "npm:^1.37.68"
+    "@safe-global/safe-modules-deployments": "npm:^3.0.15"
+    "@safe-global/types-kit": "npm:^4.0.1"
+    abitype: "npm:^1.2.3"
+    semver: "npm:^7.8.0"
+    viem: "npm:^2.52.2"
+  dependenciesMeta:
+    "@noble/curves":
+      optional: true
+    "@peculiar/asn1-schema":
+      optional: true
+  checksum: 10c0/ea8689c4cc5382bf610e2c71302a86a3a2f415f25af702b39331d82bab1891c6a767b413f82a68bf0e21bdf0878c7174173c7570fa4f45569e14b7cf1b66ef71
   languageName: node
   linkType: hard
 
@@ -5061,12 +5091,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@safe-global/safe-deployments@npm:^1.20.2, @safe-global/safe-deployments@npm:^1.25.0, @safe-global/safe-deployments@npm:^1.37.49":
-  version: 1.37.50
-  resolution: "@safe-global/safe-deployments@npm:1.37.50"
+"@safe-global/safe-deployments@npm:^1.20.2, @safe-global/safe-deployments@npm:^1.25.0, @safe-global/safe-deployments@npm:^1.37.49, @safe-global/safe-deployments@npm:^1.37.68":
+  version: 1.37.68
+  resolution: "@safe-global/safe-deployments@npm:1.37.68"
   dependencies:
     semver: "npm:^7.6.2"
-  checksum: 10c0/5a7a65d12d48549367c4ca11cd82c60fcd28a5df258b08780289ce03d2e78298463d1fdd40520baa21eca2c91a32715dd9e5e0be4177db6073f0e7f42208933a
+  checksum: 10c0/73370ffed871945bd3e10d1b470ca7f21cabf4914de95298ad04d271329bfbffcbb383984109892304122c9e6241e21abc2f5e576f76cecc8f6347ee69a72430
   languageName: node
   linkType: hard
 
@@ -5074,6 +5104,13 @@ __metadata:
   version: 2.2.22
   resolution: "@safe-global/safe-modules-deployments@npm:2.2.22"
   checksum: 10c0/cade3d348749050102b7204628b05ba94b58996a3f9612d8643065281faa80bc3617ad32ba99078a1e525411786e24f6108ca21935025c16b4a015b247137997
+  languageName: node
+  linkType: hard
+
+"@safe-global/safe-modules-deployments@npm:^3.0.15":
+  version: 3.0.15
+  resolution: "@safe-global/safe-modules-deployments@npm:3.0.15"
+  checksum: 10c0/70cc7fde2866cc8a4e4e0091163133010613c0d768839e0a6202479c03d9b3a5f071bb2e06d7e995ecfc6553a2130a2a31c2b6c225c5f94f5ae4033326a24dc8
   languageName: node
   linkType: hard
 
@@ -5108,6 +5145,15 @@ __metadata:
   dependencies:
     abitype: "npm:^1.0.2"
   checksum: 10c0/98a36a95ff7a5dcf857937d7c26faa28f5d9fb14c22254429ed150db726d4fa0e5cf6451702933545187796ce53cd4bc16682cd019a781bb0e01bd9a8cbb60b8
+  languageName: node
+  linkType: hard
+
+"@safe-global/types-kit@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "@safe-global/types-kit@npm:4.0.1"
+  dependencies:
+    abitype: "npm:^1.2.3"
+  checksum: 10c0/f2b5ee0c0292e3954fc67ef25db6a51971c377603186c87d712a1015211fe8a63c9b97cfb2e76bb7f31425fc348e11d9b21df638ebfaec6964004fc879c4b93d
   languageName: node
   linkType: hard
 
@@ -5452,7 +5498,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@superfluid-finance/ethereum-contracts@npm:1.15.3, @superfluid-finance/ethereum-contracts@npm:^1.15.3, @superfluid-finance/ethereum-contracts@workspace:packages/ethereum-contracts":
+"@superfluid-finance/ethereum-contracts@npm:1.15.4, @superfluid-finance/ethereum-contracts@npm:^1.15.4, @superfluid-finance/ethereum-contracts@workspace:packages/ethereum-contracts":
   version: 0.0.0-use.local
   resolution: "@superfluid-finance/ethereum-contracts@workspace:packages/ethereum-contracts"
   dependencies:
@@ -5460,7 +5506,7 @@ __metadata:
     "@decentral.ee/web3-helpers": "npm:0.5.3"
     "@nomiclabs/hardhat-ethers": "npm:2.2.3"
     "@nomiclabs/hardhat-truffle5": "npm:^2.1.2"
-    "@safe-global/api-kit": "npm:4.0.1"
+    "@safe-global/api-kit": "npm:5.0.4"
     "@safe-global/protocol-kit": "npm:6.1.2"
     "@safe-global/safe-core-sdk": "npm:^3.3.5"
     "@safe-global/safe-service-client": "npm:^2.0.3"
@@ -5491,7 +5537,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@superfluid-finance/hot-fuzz@workspace:packages/hot-fuzz"
   dependencies:
-    "@superfluid-finance/ethereum-contracts": "npm:^1.15.3"
+    "@superfluid-finance/ethereum-contracts": "npm:^1.15.4"
   peerDependencies:
     "@superfluid-finance/ethereum-contracts": 1.15.2
   bin:
@@ -5503,7 +5549,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@superfluid-finance/js-sdk@workspace:packages/js-sdk"
   dependencies:
-    "@superfluid-finance/ethereum-contracts": "npm:^1.15.3"
+    "@superfluid-finance/ethereum-contracts": "npm:^1.15.4"
     "@superfluid-finance/metadata": "npm:^1.6.6"
     "@truffle/contract": "npm:4.6.31"
     auto-bind: "npm:4.0.0"
@@ -5528,7 +5574,7 @@ __metadata:
     "@graphql-codegen/cli": "npm:^5.0.7"
     "@graphql-codegen/near-operation-file-preset": "npm:^3.1.0"
     "@graphql-typed-document-node/core": "npm:^3.2.0"
-    "@superfluid-finance/ethereum-contracts": "npm:1.15.3"
+    "@superfluid-finance/ethereum-contracts": "npm:1.15.4"
     "@superfluid-finance/metadata": "npm:^1.6.6"
     ajv: "npm:^8.17.1"
     browserify: "npm:^17.0.1"
@@ -8308,7 +8354,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "autowrap@workspace:packages/automation-contracts/autowrap"
   dependencies:
-    "@superfluid-finance/ethereum-contracts": "npm:^1.15.3"
+    "@superfluid-finance/ethereum-contracts": "npm:^1.15.4"
     "@superfluid-finance/metadata": "npm:^1.6.6"
   languageName: unknown
   linkType: soft
@@ -20046,6 +20092,31 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ox@npm:0.16.7":
+  version: 0.16.7
+  resolution: "ox@npm:0.16.7"
+  dependencies:
+    "@adraffy/ens-normalize": "npm:^1.11.0"
+    "@noble/ciphers": "npm:^1.3.0"
+    "@noble/curves": "npm:1.9.1"
+    "@noble/hashes": "npm:^1.8.0"
+    "@noble/post-quantum": "npm:0.4.1"
+    "@scure/bip32": "npm:^1.7.0"
+    "@scure/bip39": "npm:^1.6.0"
+    abitype: "npm:^1.2.3"
+    eventemitter3: "npm:5.0.1"
+  peerDependencies:
+    fastslhdsa: ^0.1.0
+    typescript: ">=5.4.0"
+  peerDependenciesMeta:
+    fastslhdsa:
+      optional: true
+    typescript:
+      optional: true
+  checksum: 10c0/0430d2e6e5e8e48b483f7808136fcaacfb8259d12db81d6ac9be661befc2d1af2e68058a59b08cc4c0144a492068711d073646ae4877ea7d10802214d4a5170a
+  languageName: node
+  linkType: hard
+
 "p-cancelable@npm:^2.0.0":
   version: 2.1.1
   resolution: "p-cancelable@npm:2.1.1"
@@ -22478,7 +22549,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "scheduler@workspace:packages/automation-contracts/scheduler"
   dependencies:
-    "@superfluid-finance/ethereum-contracts": "npm:^1.15.3"
+    "@superfluid-finance/ethereum-contracts": "npm:^1.15.4"
     "@superfluid-finance/metadata": "npm:^1.6.6"
   languageName: unknown
   linkType: soft
@@ -22601,6 +22672,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/e3d79b609071caa78bcb6ce2ad81c7966a46a7431d9d58b8800cfa9cb6a63699b3899a0e4bcce36167a284578212d9ae6942b6929ba4aa5015c079a67751d42d
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.8.0":
+  version: 7.8.6
+  resolution: "semver@npm:7.8.6"
+  bin:
+    semver: bin/semver.js
+  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
   languageName: node
   linkType: hard
 
@@ -25523,6 +25603,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"viem@npm:^2.52.2":
+  version: 2.58.14
+  resolution: "viem@npm:2.58.14"
+  dependencies:
+    "@noble/curves": "npm:1.9.1"
+    "@noble/hashes": "npm:1.8.0"
+    "@scure/bip32": "npm:1.7.0"
+    "@scure/bip39": "npm:1.6.0"
+    abitype: "npm:1.2.3"
+    isows: "npm:1.0.7"
+    ox: "npm:0.16.7"
+    ws: "npm:8.23.1"
+  peerDependencies:
+    mppx: ">=0.17.0"
+    typescript: ">=5.0.4"
+  peerDependenciesMeta:
+    mppx:
+      optional: true
+    typescript:
+      optional: true
+  checksum: 10c0/7e640a961227fdbd7fc86f848b0374b8b8dd1f0818aafa316b6ed3c5f81b0ec2b7742abebdb9f24c71cef37e634214b3e9052844d20a8c6f290b34c8d3f40f84
+  languageName: node
+  linkType: hard
+
 "vm-browserify@npm:^1.0.0":
   version: 1.1.2
   resolution: "vm-browserify@npm:1.1.2"
@@ -26795,6 +26899,21 @@ __metadata:
     utf-8-validate:
       optional: true
   checksum: 10c0/ce162433218399cdedeb76fd33363d4d86a7d910058d4e3c679dce08cea65d6da6b39f11baa4d7808d024cf46ed88f6a05c17611621aaad8fc5e62edacc30c5d
+  languageName: node
+  linkType: hard
+
+"ws@npm:8.23.1":
+  version: 8.23.1
+  resolution: "ws@npm:8.23.1"
+  peerDependencies:
+    bufferutil: ^4.0.1
+    utf-8-validate: ">=5.0.2"
+  peerDependenciesMeta:
+    bufferutil:
+      optional: true
+    utf-8-validate:
+      optional: true
+  checksum: 10c0/32af99bf5f81d55a76446de997d4335e4a2597f2d70ed6e1955fad2df397f48ed076ccc26595980890b71da68e72bfa87f7a99f7a8d2e8f65f2a998ea32b8c68
   languageName: node
   linkType: hard
 
