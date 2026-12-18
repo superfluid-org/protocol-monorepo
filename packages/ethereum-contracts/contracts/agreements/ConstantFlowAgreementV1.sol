@@ -1507,8 +1507,8 @@ contract ConstantFlowAgreementV1 is
         data[0] = bytes32(
             ((uint256(flowData.timestamp)) << 224) |
             ((uint256(uint96(flowData.flowRate)) << 128)) |
-            (uint256(flowData.deposit) >> 32 << 64) |
-            (uint256(flowData.owedDeposit) >> 32)
+            (uint256(SafeCast.toUint64(flowData.deposit >> 32)) << 64) |
+            uint256(SafeCast.toUint64(flowData.owedDeposit >> 32))
         );
     }
 
