@@ -20,6 +20,7 @@ abstract contract AgreementBase is
     constructor(address host)
     {
         _host = host;
+        _disableInitializers();
     }
 
     function proxiableUUID()

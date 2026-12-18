@@ -122,6 +122,9 @@ contract Superfluid is
         SIMPLE_FORWARDER = SimpleForwarder(simpleForwarderAddress);
         _ERC2771_FORWARDER = ERC2771Forwarder(erc2771ForwarderAddress);
         _SIMPLE_ACL = SimpleACL(simpleAclAddress);
+        if (!nonUpgradable) {
+            _disableInitializers();
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -305,10 +308,10 @@ contract Superfluid is
                 UUPSProxy proxy = new UUPSProxy();
                 proxy.initializeProxy(address(newFactory));
                 _superTokenFactory = ISuperTokenFactory(address(proxy));
+                _superTokenFactory.initialize();
             } else {
                 _superTokenFactory = newFactory;
             }
-            _superTokenFactory.initialize();
         } else {
             if (NON_UPGRADABLE_DEPLOYMENT) revert HOST_NON_UPGRADEABLE();
             UUPSProxiable(address(_superTokenFactory)).updateCode(address(newFactory));

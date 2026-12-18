@@ -9,6 +9,7 @@ const deployAuxContracts = require("../../ops-scripts/deploy-aux-contracts");
 const getConfig = require("../../ops-scripts/libs/getConfig");
 const {assertIdaFreezeCannotBeReenabled} = deployFramework;
 const {expect} = require("chai");
+const {expectRevert} = require("@openzeppelin/test-helpers");
 const Resolver = artifacts.require("Resolver");
 const TestToken = artifacts.require("TestToken");
 const InstantDistributionAgreementV1 = artifacts.require(
@@ -121,6 +122,24 @@ contract("Embedded deployment scripts", (accounts) => {
         );
         assert.isTrue(await s.superfluid.isAgreementTypeListed.call(cfaV1Type));
         assert.isTrue(await s.superfluid.isAgreementTypeListed.call(idaV1Type));
+
+        // Initializable stores its version in the low byte of slot zero for these implementations.
+        // Check fresh deployments as well as upgrades, without locking them as part of the assertion.
+        for (const [name, address] of Object.entries({
+            Host: superfluidCode,
+            SuperToken: superTokenLogic,
+            SuperTokenFactory: superTokenFactoryLogic,
+            CFA: cfa,
+            IDA: ida,
+        })) {
+            const version =
+                BigInt(await web3.eth.getStorageAt(address, 0)) & 255n;
+            assert.equal(
+                version,
+                255n,
+                `${name} implementation is not constructor-locked`
+            );
+        }
         return s;
     }
 
@@ -134,6 +153,86 @@ contract("Embedded deployment scripts", (accounts) => {
             web3.eth.getChainId = getChainId;
         }
     }
+
+    context("Constructor-locked logic implementations", () => {
+        const constructorArgs = [
+            false,
+            false,
+            3000000,
+            ZERO_ADDRESS,
+            ZERO_ADDRESS,
+            ZERO_ADDRESS,
+        ];
+
+        it("locks upgradable Host logic in constructor while the proxy can initialize", async () => {
+            const logic = await Superfluid.new(...constructorArgs);
+            await expectRevert(
+                logic.initialize(accounts[0]),
+                "Initializable: contract is already initialized"
+            );
+            await logic.castrate(); // Idempotent for governance updateContracts().
+            assert.isFalse(
+                await codeChanged(
+                    web3,
+                    Superfluid,
+                    logic.address,
+                    constructorArgs
+                )
+            );
+
+            const proxy = await artifacts.require("UUPSProxy").new();
+            await proxy.initializeProxy(logic.address);
+            const host = await Superfluid.at(proxy.address);
+            await host.initialize(accounts[0]);
+            assert.equal(await host.getGovernance(), accounts[0]);
+        });
+
+        it("keeps non-upgradable Hosts initializable", async () => {
+            const logic = await Superfluid.new(
+                true,
+                ...constructorArgs.slice(1)
+            );
+            await logic.initialize(accounts[0]);
+            assert.equal(await logic.getGovernance(), accounts[0]);
+        });
+
+        it("locks SuperToken and SuperTokenFactory in constructors", async () => {
+            const Token = artifacts.require("SuperToken");
+            const Factory = artifacts.require("SuperTokenFactory");
+            const token = await Token.new(accounts[0], ZERO_ADDRESS);
+            await expectRevert(
+                token.initialize(ZERO_ADDRESS, 18, "Uninitialized", "UNINIT"),
+                "Initializable: contract is already initialized"
+            );
+            await expectRevert(
+                token.initializeWithAdmin(
+                    ZERO_ADDRESS,
+                    18,
+                    "Uninitialized",
+                    "UNINIT",
+                    accounts[1]
+                ),
+                "Initializable: contract is already initialized"
+            );
+
+            const factory = await Factory.new(
+                accounts[0],
+                token.address,
+                ZERO_ADDRESS,
+                ZERO_ADDRESS
+            );
+            await expectRevert(
+                factory.initialize(),
+                "Initializable: contract is already initialized"
+            );
+            assert.equal(await factory.getSuperTokenLogic(), token.address);
+
+            // The token factory proxy still initializes after its implementation is locked.
+            const proxy = await artifacts.require("UUPSProxy").new();
+            await proxy.initializeProxy(factory.address);
+            await (await Factory.at(proxy.address)).initialize();
+        });
+    });
 
     it("IDA freeze config is chain-dependent without env vars", () => {
         const optimism = getConfig(10);
@@ -848,17 +947,18 @@ contract("Embedded deployment scripts", (accounts) => {
             await deployFramework(errorHandler, {isTruffle: true});
             const s = await getSuperfluidAddresses();
             const superfluidLogic = await Superfluid.at(s.superfluidCode);
-            await superfluidLogic.initialize(attacker, {from: attacker});
-            console.log("superfluid(proxy)", s.superfluid.address);
-            console.log("*superfluid(logic)", superfluidLogic.address);
-            console.log("**superfluid", await superfluidLogic.getCodeAddress());
-            // @note we are no longer explicitly expecting the error message, but
-            // instead are catching it using a try/catch.
-            try {
-                await superfluidLogic.updateCode(destructor.address);
-            } catch (err) {
-                expect(err.message).to.include("UUPSProxiable: not upgradable");
-            }
+            // Constructor-locked logic implementations cannot be initialized by an attacker.
+            await expectRevert(
+                superfluidLogic.initialize(attacker, {from: attacker}),
+                "Initializable: contract is already initialized"
+            );
+            // Unproxied UUPSProxiable logic cannot be upgraded directly via updateCode.
+            const GovernanceII = artifacts.require("SuperfluidGovernanceII");
+            const govLogic = await GovernanceII.new({from: attacker});
+            await expectRevert(
+                govLogic.updateCode(destructor.address, {from: attacker}),
+                "UUPSProxiable: not upgradable"
+            );
         });
 
         it("UUPSProxy should not be a proxiable", async () => {

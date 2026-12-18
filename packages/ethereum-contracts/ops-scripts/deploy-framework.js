@@ -155,6 +155,8 @@ async function assertIdaFreezeCannotBeReenabled(
  * ALLOW_DECREASE_APP_CALLBACK_GAS_LIMIT is set.
  *
  * SECURITY (production / mainnet):
+ * All UUPSProxiable and BeaconProxiable logic implementations lock initializers
+ * atomically in their constructors (except non-upgradable Host).
  * Superfluid Host and PoolAdminNFT UUPS proxies are bootstrapped across separate
  * on-chain txs below. initializeProxy is permissionless on empty proxies — see
  * UUPSProxy.sol and warnProductionUUPSProxyInitRisk() in libs/common.js.
@@ -772,7 +774,6 @@ module.exports = eval(`(${S.toString()})({skipArgv: true})`)(async function (
             SuperfluidPool.new,
             "SuperfluidPool.new"
         )(gda.address);
-        await superfluidPoolLogic.castrate();
         console.log("New SuperfluidPoolLogic address", superfluidPoolLogic.address);
         output += `SUPERFLUID_POOL_LOGIC=${superfluidPoolLogic.address}\n`;
 
@@ -1066,8 +1067,6 @@ module.exports = eval(`(${S.toString()})({skipArgv: true})`)(async function (
         console.log(`${nftType} Logic address`, nftLogic.address);
         output += `${nftTypeCaps}=${nftLogic.address}\n`;
 
-        await nftLogic.castrate();
-
         return nftLogic;
     };
 
@@ -1311,7 +1310,6 @@ module.exports = eval(`(${S.toString()})({skipArgv: true})`)(async function (
                 SuperfluidPool.new,
                 "SuperfluidPool.new"
             )(gdaV1Contract.address);
-            await superfluidPoolLogic.castrate();
             console.log(
                 "New SuperfluidPoolLogic address",
                 superfluidPoolLogic.address

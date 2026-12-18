@@ -205,7 +205,6 @@ export async function deployFramework({
         host.address,
         gdaAddress,
     ]);
-    await send("PoolAdminNFT.castrate", poolAdminNFTLogic.castrate());
     await send(
         "PoolAdminNFT proxy.initializeProxy",
         poolAdminNFTProxy.initializeProxy(poolAdminNFTLogic.address)
@@ -230,7 +229,6 @@ export async function deployFramework({
     ]);
 
     const poolLogic = await deploy("SuperfluidPool", [gdaAddress]);
-    await send("SuperfluidPool.castrate", poolLogic.castrate());
 
     await send(
         "governance.updateContracts",

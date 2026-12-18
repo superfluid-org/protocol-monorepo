@@ -24,7 +24,9 @@ contract SuperfluidGovernanceII is
 {
     error SF_GOV_II_ONLY_OWNER();
 
-    constructor() Ownable(_msgSender()) {}
+    constructor() Ownable(_msgSender()) {
+        _disableInitializers();
+    }
 
     function _requireAuthorised() private view {
         if (owner() != _msgSender()) revert SF_GOV_II_ONLY_OWNER();

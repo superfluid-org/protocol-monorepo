@@ -141,7 +141,9 @@ contract NoNFTSuperTokenMock is UUPSProxiable, SuperfluidToken {
     /// @dev ERC777 operators support data
     ERC777Helper.Operators internal _operators;
 
-    constructor(ISuperfluid host) SuperfluidToken(host) { }
+    constructor(ISuperfluid host) SuperfluidToken(host) {
+        _disableInitializers();
+    }
 
     /// @dev Initialize the Super Token proxy
     function initialize(IERC20 underlyingToken, uint8 underlyingDecimals, string calldata n, string calldata s)
