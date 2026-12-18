@@ -7,10 +7,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
-- `ConstantFlowAgreementV1`: only defer available-balance checks during SuperApp callbacks when same-token app credit was granted (`appCreditGranted != 0`) and `flowSender == appAddress`, and only charge app credit when `flowParams.sender == appAddress`.
-- `ConstantFlowAgreementV1`: guard `_encodeFlowData()` with `SafeCast.toUint64` on shifted `deposit` and `owedDeposit` so values `>= 2^96` revert cleanly instead of wrapping.
-- Upgradability: lock initializers in constructors via `_disableInitializers()` across all proxied logic implementations (`BeaconProxiable`, `Superfluid`, `SuperToken`, `SuperTokenFactory`, `AgreementBase`, `PoolNFTBase`, `SuperfluidGovernanceII`), remove `BeaconProxiable.castrate()`, and retain `UUPSProxiable.castrate()` as a deprecated no-op for backward compatibility.
-- Ops scripts: default `gov_enableAppWhiteListing` fail-closed to `true` on mainnets and unlisted chains, skip `web3.eth.net.getNetworkType()` genesis probes on OP-stack RPCs, queue Safe transactions with `apiKit.getNextNonce()`, skip ERC-1820 deployment by default on Arc mainnet, and update `@safe-global/api-kit` to `5.0.4`.
+- `ConstantFlowAgreementV1`: enforce available-balance checks during SuperApp callbacks when no app credit is granted or when the flow sender is not the SuperApp.
+- `ConstantFlowAgreementV1`: revert on flow deposit / owed-deposit encoding overflow instead of wrapping.
+- Upgradability: lock initializers in constructors of all proxied logic contracts (`UUPSProxiable.castrate()` kept as a deprecated no-op).
 
 ## [v1.15.3]
 
