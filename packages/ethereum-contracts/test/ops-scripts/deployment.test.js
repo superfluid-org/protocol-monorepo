@@ -234,6 +234,33 @@ contract("Embedded deployment scripts", (accounts) => {
         });
     });
 
+    it("SuperApp whitelisting fails closed on mainnets and unlisted chains", () => {
+        assert.isTrue(
+            getConfig(5042).gov_enableAppWhiteListing,
+            "arc-mainnet must enable SuperApp whitelisting"
+        );
+        assert.isTrue(
+            getConfig(1).gov_enableAppWhiteListing,
+            "known mainnets must enable SuperApp whitelisting"
+        );
+        assert.isTrue(
+            getConfig(999999).gov_enableAppWhiteListing,
+            "unlisted chains must fail closed with whitelisting enabled"
+        );
+        assert.isFalse(
+            getConfig(11155420).gov_enableAppWhiteListing,
+            "known testnets disable whitelisting"
+        );
+        assert.isFalse(
+            getConfig(31337).gov_enableAppWhiteListing,
+            "local hardhat tests disable whitelisting"
+        );
+        assert.isFalse(
+            getConfig(6777).gov_enableAppWhiteListing,
+            "local coverage tests disable whitelisting"
+        );
+    });
+
     it("IDA freeze config is chain-dependent without env vars", () => {
         const optimism = getConfig(10);
         assert.isFalse(
