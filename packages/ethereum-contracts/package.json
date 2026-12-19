@@ -89,7 +89,7 @@
         "disabled-test:deployment:scripts-js-truffle": "yarn run-truffle test test/ops-scripts/deployment.test.js",
         "test-coverage": "yarn run -T run-s \"test-coverage:*\"",
         "test-coverage:hardhat": "yarn run-hardhat coverage --testfiles testsuites/all-contracts.js --solcoverjs ./.solcover.js",
-        "test-coverage:foundry": "yarn run-foundry coverage --gas-limit 999999999999 --report lcov",
+        "test-coverage:foundry": "yarn run-foundry coverage --gas-limit 999999999999 --compute-units-per-second ${FOUNDRY_COMPUTE_UNITS_PER_SECOND:-100} --report lcov",
         "test-slither": "tasks/test-slither.sh",
         "lint": "yarn run -T run-s \"lint:*\"",
         "lint:forge": "yarn run-foundry lint contracts",
