@@ -2215,14 +2215,6 @@ describe("Superfluid Host Contract", function () {
                         ),
                     },
                     {
-                        operationType: 2, // transferFrom other's funds
-                        target: superToken.address,
-                        data: ethers.utils.defaultAbiCoder.encode(
-                            ["address", "address", "uint256"],
-                            [alice, bob, toWad("3").toString()]
-                        ),
-                    },
-                    {
                         operationType: 102, // downgrade
                         target: superToken.address,
                         data: ethers.utils.defaultAbiCoder.encode(
@@ -2231,17 +2223,31 @@ describe("Superfluid Host Contract", function () {
                         ),
                     },
                 ]);
+                await expectCustomError(
+                    superfluid.batchCall([
+                        {
+                            operationType: 2, // transferFrom other's funds is disallowed
+                            target: superToken.address,
+                            data: ethers.utils.defaultAbiCoder.encode(
+                                ["address", "address", "uint256"],
+                                [alice, bob, toWad("3").toString()]
+                            ),
+                        },
+                    ]),
+                    superfluid,
+                    "HOST_FORBIDDEN_CALLER"
+                );
                 assert.equal(
                     (await superToken.balanceOf(admin)).toString(),
                     toWad("3").toString()
                 );
                 assert.equal(
                     (await superToken.allowance(alice, admin)).toString(),
-                    toWad("0").toString()
+                    toWad("3").toString()
                 );
                 assert.equal(
                     (await superToken.balanceOf(alice)).toString(),
-                    toWad("7").toString()
+                    toWad("10").toString()
                 );
                 assert.equal(
                     (await superToken.allowance(admin, bob)).toString(),
@@ -2249,7 +2255,7 @@ describe("Superfluid Host Contract", function () {
                 );
                 assert.equal(
                     (await superToken.balanceOf(bob)).toString(),
-                    toWad("5").toString()
+                    toWad("2").toString()
                 );
 
                 await t.validateSystemInvariance();

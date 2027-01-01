@@ -15,6 +15,7 @@ import { TestToken } from "../../../contracts/utils/TestToken.sol";
 import { PoolAdminNFT, IPoolAdminNFT } from "../../../contracts/agreements/gdav1/PoolAdminNFT.sol";
 import { PoolNFTBaseMock } from "./PoolNFTMock.t.sol";
 import { ISuperfluidPool } from "../../../contracts/agreements/gdav1/SuperfluidPool.sol";
+import { UUPSProxy } from "../../../contracts/upgradability/UUPSProxy.sol";
 import { ERC721IntegrationTest } from "./ERC721.t.sol";
 
 /// @title PoolNFTBaseIntegrationTest
@@ -33,7 +34,10 @@ abstract contract PoolNFTBaseIntegrationTest is ERC721IntegrationTest {
 
     function setUp() public virtual override {
         super.setUp();
-        poolNFTBaseMock = new PoolNFTBaseMock(sf.host, sf.gda);
+        PoolNFTBaseMock poolNFTBaseMockLogic = new PoolNFTBaseMock(sf.host, sf.gda);
+        UUPSProxy poolNFTBaseMockProxy = new UUPSProxy();
+        poolNFTBaseMockProxy.initializeProxy(address(poolNFTBaseMockLogic));
+        poolNFTBaseMock = PoolNFTBaseMock(address(poolNFTBaseMockProxy));
         poolNFTBaseMock.initialize(NAME, SYMBOL);
     }
 

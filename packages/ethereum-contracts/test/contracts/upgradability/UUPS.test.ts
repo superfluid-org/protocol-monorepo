@@ -97,20 +97,30 @@ describe("Miscellaneous for test coverages", () => {
             );
         });
 
-        it("Can't initialize castrated UUPSProxiable", async () => {
+        it("Locks UUPSProxiable logic in constructor and keeps castrate() as a no-op", async () => {
             const uuid1 = keccak256("UUPSProxiableMock1");
             const mock1 = await UUPSProxiableMock.deploy(uuid1, 1);
 
-            const uuid2 = keccak256("UUPSProxiableMock2");
-            const mock2 = await UUPSProxiableMock.deploy(uuid2, 1);
-
-            // can initialize if not castrated
-            await mock1.initialize();
-
-            // cannot initialize if castrated
-            await mock2.castrate();
+            // logic implementation is already locked by its constructor
             await expectRevertedWith(
-                mock2.initialize(),
+                mock1.initialize(),
+                "Initializable: contract is already initialized"
+            );
+
+            // deprecated castrate() succeeds as a no-op for backward compatibility
+            await mock1.castrate();
+
+            // proxy backed by locked logic can still be initialized once, even after castrate()
+            const proxy = await UUPSProxyFactory.deploy();
+            await proxy.initializeProxy(mock1.address);
+            const proxiable = await ethers.getContractAt(
+                "UUPSProxiableMock",
+                proxy.address
+            );
+            await proxiable.castrate();
+            await proxiable.initialize();
+            await expectRevertedWith(
+                proxiable.initialize(),
                 "Initializable: contract is already initialized"
             );
         });

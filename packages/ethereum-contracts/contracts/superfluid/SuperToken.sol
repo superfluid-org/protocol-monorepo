@@ -130,6 +130,8 @@ contract SuperToken is
         // set the immutable canonical NFT proxy address
         POOL_ADMIN_NFT = poolAdminNFT;
 
+        _disableInitializers();
+
         emit PoolAdminNFTCreated(poolAdminNFT);
     }
 

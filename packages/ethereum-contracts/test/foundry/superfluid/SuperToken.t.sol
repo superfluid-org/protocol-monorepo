@@ -139,14 +139,13 @@ contract SuperTokenIntegrationTest is FoundrySuperfluidTester {
     }
 
     function testRevertWhenNonAdminTriesToUpdateCode(address _admin, address nonAdmin) public {
-        vm.assume(_admin != address(sf.host));
-        vm.assume(nonAdmin != address(sf.host));
+        address effectiveAdmin = _admin == address(0) ? address(sf.host) : _admin;
+        vm.assume(nonAdmin != effectiveAdmin);
 
-        (TestToken localTestToken, ISuperToken localSuperToken) =
-            sfDeployer.deployWrapperSuperToken("FTT", "FTT", 18, type(uint256).max, address(0));
+        (, ISuperToken localSuperToken) =
+            sfDeployer.deployWrapperSuperToken("FTT", "FTT", 18, type(uint256).max, _admin);
 
-        SuperToken newSuperTokenLogic =
-            _helperDeploySuperTokenAndInitialize(localSuperToken, localTestToken, 18, "FTT", "FTT", _admin);
+        SuperToken newSuperTokenLogic = _helperDeploySuperTokenLogic(localSuperToken);
 
         vm.startPrank(nonAdmin);
         vm.expectRevert(ISuperToken.SUPER_TOKEN_ONLY_ADMIN.selector);
@@ -155,11 +154,10 @@ contract SuperTokenIntegrationTest is FoundrySuperfluidTester {
     }
 
     function testOnlyHostCanUpdateCodeWhenNoAdmin() public {
-        (TestToken localTestToken, ISuperToken localSuperToken) =
+        (, ISuperToken localSuperToken) =
             sfDeployer.deployWrapperSuperToken("FTT", "FTT", 18, type(uint256).max, address(0));
 
-        SuperToken newSuperTokenLogic =
-            _helperDeploySuperTokenAndInitialize(localSuperToken, localTestToken, 18, "FTT", "FTT", address(0));
+        SuperToken newSuperTokenLogic = _helperDeploySuperTokenLogic(localSuperToken);
 
         vm.startPrank(address(sf.host));
         UUPSProxiable(address(localSuperToken)).updateCode(address(newSuperTokenLogic));
@@ -177,11 +175,10 @@ contract SuperTokenIntegrationTest is FoundrySuperfluidTester {
             _admin = address(sf.host);
         }
 
-        (TestToken localTestToken, ISuperToken localSuperToken) =
+        (, ISuperToken localSuperToken) =
             sfDeployer.deployWrapperSuperToken("FTT", "FTT", 18, type(uint256).max, _admin);
 
-        SuperToken newSuperTokenLogic =
-            _helperDeploySuperTokenAndInitialize(localSuperToken, localTestToken, 18, "FTT", "FTT", _admin);
+        SuperToken newSuperTokenLogic = _helperDeploySuperTokenLogic(localSuperToken);
 
         vm.startPrank(_admin);
         UUPSProxiable(address(localSuperToken)).updateCode(address(newSuperTokenLogic));
@@ -275,11 +272,10 @@ contract SuperTokenIntegrationTest is FoundrySuperfluidTester {
 
     /// @notice Helper to deploy a SuperToken with yield backend functionality enabled
     function _deploySuperTokenWithYieldBackendSupport(address admin) internal returns (SuperToken) {
-        (TestToken localTestToken, ISuperToken localSuperToken) =
+        (, ISuperToken localSuperToken) =
             sfDeployer.deployWrapperSuperToken("FTT", "FTT", 18, type(uint256).max, admin);
 
-        SuperToken newSuperTokenLogic =
-            _helperDeploySuperTokenAndInitialize(localSuperToken, localTestToken, 18, "FTT", "FTT", admin);
+        SuperToken newSuperTokenLogic = _helperDeploySuperTokenLogic(localSuperToken);
 
         address adminToUse = admin == address(0) ? address(sf.host) : admin;
         vm.startPrank(adminToUse);

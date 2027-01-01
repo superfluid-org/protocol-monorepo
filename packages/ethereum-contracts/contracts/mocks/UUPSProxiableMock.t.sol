@@ -12,6 +12,7 @@ contract UUPSProxiableMock is UUPSProxiable {
     constructor(bytes32 uuid, uint256 w) {
         _uuid = uuid;
         waterMark = w;
+        _disableInitializers();
     }
 
     // solhint-disable-next-line no-empty-blocks

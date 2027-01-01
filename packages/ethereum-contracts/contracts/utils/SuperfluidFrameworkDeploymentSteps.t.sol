@@ -191,7 +191,6 @@ contract SuperfluidFrameworkDeploymentSteps {
 
             {
                 SuperfluidPool superfluidPoolLogic = SuperfluidPoolLogicDeployerLibrary.deploy(gdaV1);
-                superfluidPoolLogic.castrate();
 
                 // Deploy SuperfluidPool beacon
                 // @note we upgrade the superfluid beacon to point to the new and correct superfluid pool logic
@@ -213,7 +212,6 @@ contract SuperfluidFrameworkDeploymentSteps {
                 poolAdminNFT = PoolAdminNFT(address(ProxyDeployerLibrary.deployUUPSProxy()));
                 PoolAdminNFT poolAdminNFTLogic =
                     SuperfluidPoolNFTLogicDeployerLibrary.deployPoolAdminNFT(host, gdaV1);
-                poolAdminNFTLogic.castrate();
                 UUPSProxy(payable(address(poolAdminNFT))).initializeProxy(address(poolAdminNFTLogic));
 
                 poolAdminNFT.initialize("Pool Admin NFT", "PA");

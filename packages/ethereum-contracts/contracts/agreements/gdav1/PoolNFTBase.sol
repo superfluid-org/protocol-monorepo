@@ -71,6 +71,7 @@ abstract contract PoolNFTBase is UUPSProxiable, IPoolNFTBase {
     constructor(ISuperfluid host, IGeneralDistributionAgreementV1 gdaV1) {
         HOST = host;
         GENERAL_DISTRIBUTION_AGREEMENT_V1 = gdaV1;
+        _disableInitializers();
     }
 
     function initialize(string memory nftName, string memory nftSymbol)

@@ -12,7 +12,7 @@ export const RELEASE_VERSION = "test";
 const ZERO_ADDRESS = ethers.constants.AddressZero;
 const LIQUIDATION_PERIOD = 3600;
 const PATRICIAN_PERIOD = 720;
-const APP_CALLBACK_GAS_LIMIT = 12_000_000;
+const APP_CALLBACK_GAS_LIMIT = 5_000_000;
 const IDA_MAX_NUM_SUBSCRIPTIONS = 256;
 const TRUSTED_FORWARDERS = [
     "0x3075b4dc7085C48A14A5A39BBa68F58B19545971",
@@ -205,7 +205,6 @@ export async function deployFramework({
         host.address,
         gdaAddress,
     ]);
-    await send("PoolAdminNFT.castrate", poolAdminNFTLogic.castrate());
     await send(
         "PoolAdminNFT proxy.initializeProxy",
         poolAdminNFTProxy.initializeProxy(poolAdminNFTLogic.address)
@@ -230,7 +229,6 @@ export async function deployFramework({
     ]);
 
     const poolLogic = await deploy("SuperfluidPool", [gdaAddress]);
-    await send("SuperfluidPool.castrate", poolLogic.castrate());
 
     await send(
         "governance.updateContracts",

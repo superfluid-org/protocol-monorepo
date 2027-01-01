@@ -654,4 +654,40 @@ contract SuperfluidBatchCallTest is FoundrySuperfluidTester {
         assertEq(address(forwarder).balance, 0, "ERC2771Forwarder: balance still not 0");
         assertEq(bob.balance, amount, "ERC2771Forwarder: where did the money go?");
     }
+
+    function testBatchCallErc20TransferFromRequiresSelfSender() public {
+        uint256 amount = 100;
+        uint256 aliceBalBefore = superToken.balanceOf(alice);
+        uint256 bobBalBefore = superToken.balanceOf(bob);
+
+        vm.prank(alice);
+        superToken.approve(bob, amount);
+
+        // Third-party transferFrom via batchCall reverts with HOST_FORBIDDEN_CALLER()
+        ISuperfluid.Operation[] memory thirdPartyOps = new ISuperfluid.Operation[](1);
+        thirdPartyOps[0] = ISuperfluid.Operation({
+            operationType: BatchOperation.OPERATION_TYPE_ERC20_TRANSFER_FROM,
+            target: address(superToken),
+            data: abi.encode(alice, bob, amount)
+        });
+
+        vm.prank(bob);
+        vm.expectRevert(Superfluid.HOST_FORBIDDEN_CALLER.selector);
+        sf.host.batchCall(thirdPartyOps);
+        assertEq(superToken.balanceOf(alice), aliceBalBefore, "alice balance changed");
+        assertEq(superToken.balanceOf(bob), bobBalBefore, "bob balance changed");
+
+        // Self-transfer via batchCall still succeeds
+        ISuperfluid.Operation[] memory selfOps = new ISuperfluid.Operation[](1);
+        selfOps[0] = ISuperfluid.Operation({
+            operationType: BatchOperation.OPERATION_TYPE_ERC20_TRANSFER_FROM,
+            target: address(superToken),
+            data: abi.encode(alice, bob, amount)
+        });
+
+        vm.prank(alice);
+        sf.host.batchCall(selfOps);
+        assertEq(superToken.balanceOf(alice), aliceBalBefore - amount, "alice balance mismatch");
+        assertEq(superToken.balanceOf(bob), bobBalBefore + amount, "bob balance mismatch");
+    }
 }

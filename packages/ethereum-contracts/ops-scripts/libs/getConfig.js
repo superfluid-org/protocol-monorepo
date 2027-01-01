@@ -10,7 +10,8 @@ module.exports = function getConfig(chainId) {
             // for local testing (hardhat node default chainId)
             // this is a fake forwarder address, it is to test the deployment script
             trustedForwarders: ["0x3075b4dc7085C48A14A5A39BBa68F58B19545971"],
-            // Keep IDA fully usable in unit tests.
+            // Keep IDA fully usable and SuperApp registration open in local unit tests.
+            gov_enableAppWhiteListing: false,
             idaNewActivityFrozen: false,
             idaMaxNumSubscriptions: 256,
         },
@@ -18,17 +19,13 @@ module.exports = function getConfig(chainId) {
             // for coverage testing
             // this is a fake forwarder address, it is to test the deployment script
             trustedForwarders: ["0x3075b4dc7085C48A14A5A39BBa68F58B19545971"],
+            gov_enableAppWhiteListing: false,
             idaNewActivityFrozen: false,
             idaMaxNumSubscriptions: 256,
         },
 
         // persistent chains
 
-        // optimism-mainnet — IDA remains enabled; cap approved slots at 32
-        10: {
-            idaNewActivityFrozen: false,
-            idaMaxNumSubscriptions: 32,
-        },
         // optimism-sepolia
         11155420: {
             idaNewActivityFrozen: false,
@@ -64,6 +61,11 @@ module.exports = function getConfig(chainId) {
             //gov_enableAppWhiteListing: false,
         },
 
+        // arc-mainnet rejects the canonical ERC-1820 transaction without replay protection.
+        5042: {
+            withoutERC1820: true,
+        },
+
         // scroll-mainnet
         534352: {
             // we keep it low in order to minimize the chance of "proof overflows"
@@ -80,7 +82,9 @@ module.exports = function getConfig(chainId) {
         liquidationPeriod: 3600 * (!sfNw || sfNw.isTestnet ? 1 : 4),
         // default patrician period is 20% of theliquidation period
         patricianPeriod: 3600 * (!sfNw || sfNw.isTestnet ? 1 : 4) * 0.2,
-        gov_enableAppWhiteListing: !sfNw || sfNw.isTestnet ? false : true,
+        // Enable SuperApp whitelisting by default (fail-closed for unlisted mainnets);
+        // known testnets, IS_TESTNET, and local test chains (31337/6777) override to false.
+        gov_enableAppWhiteListing: process.env.IS_TESTNET || sfNw?.isTestnet ? false : true,
         // mainnets don't use the TestGovernance contract
         disableTestGovernance: process.env.DISABLE_TEST_GOVERNANCE || !sfNw || sfNw.isTestnet ? false : true,
         // default token list for the test deployments (empty for mainnets)
@@ -96,9 +100,10 @@ module.exports = function getConfig(chainId) {
         metadata: sfNw,
         resolverAddress: global?.process.env.RESOLVER_ADDRESS || sfNw?.contractsV1?.resolver,
         trustedForwarders: sfNw?.trustedForwarders,
-        // 12M (was 15M) so terminate+jail fits under EIP-7825's 2^24 (~16.78M) tx gas cap
-        appCallbackGasLimit: 12000000,
-        // Freeze IDA new activity by default. Optimism (+ op sepolia) override in EXTRA_CONFIG.
+        // 5M (was 12M) so terminate+jail fits under EIP-7825's 2^24 (~16.78M) tx gas cap
+        // even with worst-case 256 cold GDA pools (~8.58M) in sender realtimeBalanceOf
+        appCallbackGasLimit: 5000000,
+        // Freeze IDA new activity by default. optimism-sepolia overrides in EXTRA_CONFIG.
         // Frozen networks cannot allocate approved slots; preserve the historical cap.
         idaNewActivityFrozen: true,
         idaMaxNumSubscriptions: 256,

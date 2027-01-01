@@ -709,19 +709,11 @@ contract FoundrySuperfluidTester is Test {
         _helperTakeBalanceSnapshot(superToken_, receiver);
     }
 
-    function _helperDeploySuperTokenAndInitialize(
-        ISuperToken previousSuperToken,
-        IERC20 underlyingToken,
-        uint8 underlyingDecimals,
-        string memory name,
-        string memory symbol,
-        address _admin
-    ) internal returns (SuperToken localSuperToken) {
-        localSuperToken = new SuperToken(
-            sf.host,
-            previousSuperToken.POOL_ADMIN_NFT()
-        );
-        localSuperToken.initializeWithAdmin(underlyingToken, underlyingDecimals, name, symbol, _admin);
+    function _helperDeploySuperTokenLogic(ISuperToken previousSuperToken)
+        internal
+        returns (SuperToken localSuperTokenLogic)
+    {
+        localSuperTokenLogic = new SuperToken(sf.host, previousSuperToken.POOL_ADMIN_NFT());
     }
 
     // Write Helpers - ConstantFlowAgreementV1

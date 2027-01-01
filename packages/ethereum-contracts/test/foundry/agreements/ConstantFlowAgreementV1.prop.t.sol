@@ -116,8 +116,8 @@ contract ConstantFlowAgreementV1PropertyTest is Test {
         ConstantFlowAgreementV1.FlowData memory a = ConstantFlowAgreementV1.FlowData({
             timestamp: uint256(timestamp),
             flowRate: flowRate,
-            deposit: uint256(uint64(depositClipped << 32)),
-            owedDeposit: uint256(uint64(owedDepositClipped << 32))
+            deposit: uint256(depositClipped) << 32,
+            owedDeposit: uint256(owedDepositClipped) << 32
         });
         uint256 wordA = cfa.encodeFlowData(a);
         bool exist;

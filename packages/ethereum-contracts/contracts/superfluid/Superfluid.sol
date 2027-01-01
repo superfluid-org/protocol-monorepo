@@ -122,6 +122,9 @@ contract Superfluid is
         SIMPLE_FORWARDER = SimpleForwarder(simpleForwarderAddress);
         _ERC2771_FORWARDER = ERC2771Forwarder(erc2771ForwarderAddress);
         _SIMPLE_ACL = SimpleACL(simpleAclAddress);
+        if (!nonUpgradable) {
+            _disableInitializers();
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -305,10 +308,10 @@ contract Superfluid is
                 UUPSProxy proxy = new UUPSProxy();
                 proxy.initializeProxy(address(newFactory));
                 _superTokenFactory = ISuperTokenFactory(address(proxy));
+                _superTokenFactory.initialize();
             } else {
                 _superTokenFactory = newFactory;
             }
-            _superTokenFactory.initialize();
         } else {
             if (NON_UPGRADABLE_DEPLOYMENT) revert HOST_NON_UPGRADEABLE();
             UUPSProxiable(address(_superTokenFactory)).updateCode(address(newFactory));
@@ -839,6 +842,9 @@ contract Superfluid is
     * Batch call
     **************************************************************************/
 
+    // Local to Superfluid.sol to avoid modifying ISuperfluid.sol / downstream contract artifacts.
+    error HOST_FORBIDDEN_CALLER();
+
     function _batchCall(
         address payable msgSender,
         Operation[] calldata operations
@@ -857,6 +863,10 @@ contract Superfluid is
             } else if (operationType == BatchOperation.OPERATION_TYPE_ERC20_TRANSFER_FROM) {
                 (address sender, address receiver, uint256 amount) =
                     abi.decode(operations[i].data, (address, address, uint256));
+                // batchCall transferFrom only supports self-transfers (sender == msgSender).
+                if (sender != msgSender) {
+                    revert HOST_FORBIDDEN_CALLER();
+                }
                 ISuperToken(operations[i].target).operationTransferFrom(
                     msgSender,
                     sender,

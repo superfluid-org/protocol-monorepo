@@ -217,8 +217,6 @@ const E = (module.exports = {
         "optimism-mainnet": {
             ...createNetworkDefaultConfiguration("optimism-mainnet"),
             network_id: 10,
-            maxPriorityFeePerGas: 1e6, // 0.001 gwei
-            maxFeePerGas: 1e9, // 1 gwei
         },
 
         "optimism-sepolia": {

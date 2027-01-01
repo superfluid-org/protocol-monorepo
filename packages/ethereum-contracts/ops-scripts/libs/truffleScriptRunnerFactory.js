@@ -1,4 +1,25 @@
 /**
+ * web3.eth.net.getNetworkType() fetches genesis (block 0) to fingerprint
+ * mainnet / legacy testnets. Ops scripts and js-sdk only log that value.
+ * OP-stack RPCs prune pre-Bedrock history and reject the read with
+ * "pruned history unavailable", so skip the probe entirely.
+ */
+function disableWeb3GenesisNetworkTypeProbe(web3) {
+    if (!web3 || !web3.eth || !web3.eth.net) return;
+    const net = web3.eth.net;
+    if (net.getNetworkType && net.getNetworkType._sfSkipGenesis) return;
+    const getNetworkType = async function (callback) {
+        const value = "unknown";
+        if (typeof callback === "function") {
+            callback(null, value);
+        }
+        return value;
+    };
+    getNetworkType._sfSkipGenesis = true;
+    net.getNetworkType = getNetworkType;
+}
+
+/**
  * @dev Parse colon marked arguments
  *
  * NOTE:
@@ -76,6 +97,9 @@ module.exports = function (ctxFn, logicFn, runnerOpts) {
                     options.web3 = global.web3 = web3;
                 }
             }
+
+            disableWeb3GenesisNetworkTypeProbe(web3);
+            disableWeb3GenesisNetworkTypeProbe(global.web3);
 
             // Use common environment variables
             options.protocolReleaseVersion =

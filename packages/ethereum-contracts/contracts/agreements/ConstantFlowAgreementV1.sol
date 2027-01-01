@@ -1031,7 +1031,8 @@ contract ConstantFlowAgreementV1 is
             token, flowParams, oldFlowData);
 
         // STEP 2: update app credit used
-        if (address(currentContext.appCreditToken) == address(token)) {
+        if (address(currentContext.appCreditToken) == address(token) &&
+            flowParams.sender == currentContext.appAddress) {
             newCtx = ISuperfluid(msg.sender).ctxUseCredit(
                 ctx,
                 depositDelta
@@ -1173,7 +1174,8 @@ contract ConstantFlowAgreementV1 is
             }
 
             if (address(currentContext.appCreditToken) == address(0) ||
-                address(currentContext.appCreditToken) == address(token))
+                (address(currentContext.appCreditToken) == address(token) &&
+                    flowParams.sender == currentContext.appAddress))
             {
                 newCtx = ISuperfluid(msg.sender).ctxUseCredit(
                     newCtx,
@@ -1352,9 +1354,12 @@ contract ConstantFlowAgreementV1 is
     )
         private view
     {
-        // do not enforce balance checks during callbacks for the appCreditToken
+        // Only defer balance checks when the app itself is spending same-token app credit
+        // that was actually granted for this callback (non-termination CFA callback).
         if (currentContext.callType != ContextDefinitions.CALL_INFO_CALL_TYPE_APP_CALLBACK ||
-            address(currentContext.appCreditToken) != address(token)) {
+            address(currentContext.appCreditToken) != address(token) ||
+            currentContext.appCreditGranted == 0 ||
+            flowSender != currentContext.appAddress) {
             (int256 availableBalance,,) = token.realtimeBalanceOf(flowSender, currentContext.timestamp);
             if (availableBalance < 0) {
                 revert CFA_INSUFFICIENT_BALANCE();
@@ -1502,8 +1507,8 @@ contract ConstantFlowAgreementV1 is
         data[0] = bytes32(
             ((uint256(flowData.timestamp)) << 224) |
             ((uint256(uint96(flowData.flowRate)) << 128)) |
-            (uint256(flowData.deposit) >> 32 << 64) |
-            (uint256(flowData.owedDeposit) >> 32)
+            (uint256(SafeCast.toUint64(flowData.deposit >> 32)) << 64) |
+            uint256(SafeCast.toUint64(flowData.owedDeposit >> 32))
         );
     }
 

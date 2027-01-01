@@ -4,10 +4,9 @@ pragma solidity ^0.8.23;
 import { Initializable } from "./Initializable.sol";
 
 abstract contract BeaconProxiable is Initializable {
-
-    // allows to mark logic contracts as initialized
-    // solhint-disable-next-line no-empty-blocks
-    function castrate() external initializer { }
+    constructor() {
+        _disableInitializers();
+    }
 
     /**
      * @dev Proxiable UUID marker function, this would help to avoid wrong logic

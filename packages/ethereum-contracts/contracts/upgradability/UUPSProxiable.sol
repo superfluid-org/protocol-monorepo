@@ -19,9 +19,14 @@ abstract contract UUPSProxiable is Initializable {
 
     function updateCode(address newAddress) external virtual;
 
-    // allows to mark logic contracts as initialized
+    /**
+     * @dev Deprecated no-op retained for backward compatibility with already-deployed
+     *      governance contracts whose `updateContracts()` calls `castrate()` on new
+     *      logic implementations. All proxied logic implementations now lock
+     *      initializers atomically in their constructors via `_disableInitializers()`.
+     */
     // solhint-disable-next-line no-empty-blocks
-    function castrate() external initializer { }
+    function castrate() external { }
 
     /**
      * @dev Proxiable UUID marker function, this would help to avoid wrong logic
