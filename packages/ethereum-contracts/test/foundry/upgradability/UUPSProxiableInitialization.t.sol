@@ -248,7 +248,7 @@ contract UUPSProxiableInitializationTest is Test {
     }
 
     function _newHost(bool nonUpgradable) private returns (Superfluid) {
-        return new Superfluid(nonUpgradable, true, 12_000_000, address(0), address(0), address(0));
+        return new Superfluid(nonUpgradable, true, 5_000_000, address(0), address(0), address(0));
     }
 
     function _initializedVersion(address target) private view returns (uint8) {

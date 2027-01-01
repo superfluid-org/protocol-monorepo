@@ -100,8 +100,9 @@ module.exports = function getConfig(chainId) {
         metadata: sfNw,
         resolverAddress: global?.process.env.RESOLVER_ADDRESS || sfNw?.contractsV1?.resolver,
         trustedForwarders: sfNw?.trustedForwarders,
-        // 12M (was 15M) so terminate+jail fits under EIP-7825's 2^24 (~16.78M) tx gas cap
-        appCallbackGasLimit: 12000000,
+        // 5M (was 12M) so terminate+jail fits under EIP-7825's 2^24 (~16.78M) tx gas cap
+        // even with worst-case 256 cold GDA pools (~8.58M) in sender realtimeBalanceOf
+        appCallbackGasLimit: 5000000,
         // Freeze IDA new activity by default. optimism-sepolia overrides in EXTRA_CONFIG.
         // Frozen networks cannot allocate approved slots; preserve the historical cap.
         idaNewActivityFrozen: true,
