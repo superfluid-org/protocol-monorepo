@@ -3,6 +3,13 @@ All notable changes to the ethereum-contracts will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.15.5]
+
+### Changed
+
+- Default SuperApp `CALLBACK_GAS_LIMIT` reduced from 12M to 5M so termination and jailing remain within EIP-7825's per-transaction gas cap even with 256 connected GDA pools. Chains with explicit per-chain overrides remain unchanged.
+- `Superfluid`: restrict `OPERATION_TYPE_ERC20_TRANSFER_FROM` in `_batchCall()` to self-transfers (`sender == msgSender`), reverting with `HOST_FORBIDDEN_CALLER()` otherwise.
+
 ## [v1.15.4]
 
 ### Fixed
