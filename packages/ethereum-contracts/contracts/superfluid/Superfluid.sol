@@ -842,6 +842,9 @@ contract Superfluid is
     * Batch call
     **************************************************************************/
 
+    // Local to Superfluid.sol to avoid modifying ISuperfluid.sol / downstream contract artifacts.
+    error HOST_FORBIDDEN_CALLER();
+
     function _batchCall(
         address payable msgSender,
         Operation[] calldata operations
@@ -860,6 +863,10 @@ contract Superfluid is
             } else if (operationType == BatchOperation.OPERATION_TYPE_ERC20_TRANSFER_FROM) {
                 (address sender, address receiver, uint256 amount) =
                     abi.decode(operations[i].data, (address, address, uint256));
+                // batchCall transferFrom only supports self-transfers (sender == msgSender).
+                if (sender != msgSender) {
+                    revert HOST_FORBIDDEN_CALLER();
+                }
                 ISuperToken(operations[i].target).operationTransferFrom(
                     msgSender,
                     sender,
