@@ -94,6 +94,8 @@ contract Eip7825GdaCallbackLiquidationTest is FoundrySuperfluidTester {
     constructor() FoundrySuperfluidTester(3) { }
 
     function setUp() public override {
+        // Coverage builds disable optimization and add instrumentation, distorting exact gas-cap assertions.
+        vm.skip(vm.envOr("IS_COVERAGE_TEST", false));
         super.setUp();
 
         // Connect alice (the stream sender) to all 256 GDA pool slots.
